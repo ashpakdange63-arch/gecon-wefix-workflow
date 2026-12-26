@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GECON WeFix - Technology Stack & Architecture Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    .header-banner {
+      border-bottom: 2.5px solid #059669;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .badge-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-blue {
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    h1 {
+      font-size: 18pt;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 9.5pt;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .metadata-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      font-size: 9pt;
+    }
+
+    .meta-item strong {
+      color: #0f172a;
+      display: block;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h2 .num {
+      background: #059669;
+      color: white;
+      font-size: 8.5pt;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #047857;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    li strong {
+      color: #0f172a;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3.5px solid #059669;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 9.5pt;
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 8.5pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    td {
+      padding: 6px 10px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #334155;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .math-box {
+      background: #ecfdf5;
+      border: 1px dashed #059669;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      color: #065f46;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .step-box {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 8.5pt;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .step-box .step-num {
+      font-weight: 800;
+      color: #059669;
+      margin-right: 4px;
+    }
+
+    .step-box .step-title {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step-box .step-role {
+      font-size: 7.5pt;
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .step-box p {
+      font-size: 8pt;
+      color: #64748b;
+      margin-top: 3px;
+      margin-bottom: 0;
+    }
+
+    .section-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .footer {
+      margin-top: 25px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header-banner">
+    <div class="badge-bar">
+      <span class="badge">Project Technical Report</span>
+      <span class="badge badge-blue">Municipal Service Aggregation System</span>
+    </div>
+    <h1>GECON – WeFix | Technology Stack & Architecture Report</h1>
+    <div class="subtitle">Comprehensive Technical Specification: Frontend, Backend, AI/ML, Database, Security & Real-Time Sockets</div>
+  </div>
+
+  <!-- METADATA -->
+  <div class="metadata-grid">
+    <div class="meta-item">
+      <strong>Project Title</strong>
+      GECON WeFix Workflow Portal
+    </div>
+    <div class="meta-item">
+      <strong>Application Pattern</strong>
+      Full-Stack SPA + Real-Time WebSocket
+    </div>
+    <div class="meta-item">
+      <strong>Core Stack</strong>
+      Node.js, Express, MongoDB, Socket.io
+    </div>
+  </div>
+
+  <!-- 1. FRONTEND TECHNOLOGIES -->
+  <div class="section-break">
+    <h2><span class="num">01</span> Frontend Technologies</h2>
+    <p>The client application is structured as a responsive Single-Page Application (SPA) designed for zero-latency interactions across desktop and mobile devices.</p>
+    
+    <ul>
+      <li><strong>Core Markup & Scripting:</strong> Semantic <code>HTML5</code>, Canvas API (for digital customer signatures and photo pre-processing), Web Audio API (for synthetic tone alert generation), and modular <code>Vanilla JavaScript (ES6+)</code> in <code>app.js</code>.</li>
+      <li><strong>UI Framework & Styling:</strong> <code>Tailwind CSS (v3 CDN)</code> utility engine with glassmorphic cards, responsive flex/grid layouts, and <code>FontAwesome 6.4.0</code> vector icons with Google <em>Plus Jakarta Sans</em> typography.</li>
+      <li><strong>Hybrid Dual-Engine Geospatial Mapping:</strong>
+        <ul>
+          <li><em>Primary:</em> <code>Google Maps Platform JavaScript API</code> with custom styled night/light vector maps, route direction lines, and vehicle marker rotation based on heading.</li>
+          <li><em>Zero-Downtime Fallback:</em> <code>Leaflet.js (v1.9.4)</code> with OpenStreetMap tile layers, guaranteeing map rendering without API quota failure.</li>
+          <li><em>Location Sourcing:</em> <code>HTML5 Geolocation API</code> (<code>enableHighAccuracy: true</code>) for precise doorstep coordinates.</li>
+        </ul>
+      </li>
+      <li><strong>Client-Side Document Export:</strong> <code>jsPDF (v2.5.1)</code>, <code>jsPDF-AutoTable</code>, and <code>html2pdf.js</code> generating municipal BI reports and invoices.</li>
+      <li><strong>Payment Client SDK:</strong> Official <code>Razorpay Standard Web Checkout (checkout.js)</code> supporting UPI (GPay, PhonePe, Paytm, QR), Cards, and NetBanking.</li>
+    </ul>
+  </div>
+
+  <!-- 2. BACKEND TECHNOLOGIES -->
+  <div class="section-break">
+    <h2><span class="num">02</span> Backend Technologies</h2>
+    <p>The backend follows an asynchronous, event-driven Model-View-Controller (MVC) architecture running on Node.js.</p>
+    
+    <ul>
+      <li><strong>Runtime Environment:</strong> <code>Node.js (v20+)</code> utilizing non-blocking asynchronous event loops for handling concurrent citizen booking streams and high-frequency WebSocket GPS telemetry.</li>
+      <li><strong>Web Application Framework:</strong> <code>Express.js (v5.2.1)</code> with native Promise error handling, JSON body parsers (15MB payload limit), and modular routing:
+        <ul>
+          <li><code>/api/auth</code> (User and worker registration, JWT session issuance)</li>
+          <li><code>/api/workers</code> (Technician taxonomy, radius and status querying)</li>
+          <li><code>/api/bookings</code> (Ticket creation, progression, proof upload, and signing)</li>
+          <li><code>/api/complaints</code> (5-day free warranty rework ticketing)</li>
+          <li><code>/api/create-order</code> & <code>/api/verify-payment</code> (Razorpay escrow operations)</li>
+          <li><code>/api/otp/send</code> & <code>/api/otp/verify</code> (Carrier SMS multi-factor auth)</li>
+          <li><code>/api/upload</code> (Multer disk storage file upload endpoint)</li>
+        </ul>
+      </li>
+      <li><strong>Cloudflare Public HTTPS Tunnel:</strong> Integrated via <code>child_process.spawn('npx', ['cloudflared', ...])</code> in <code>server.js</code> for instant zero-configuration global HTTPS mobile testing on 4G/5G networks.</li>
+    </ul>
+  </div>
+
+  <!-- PAGE BREAK FOR CLEAN ALIGNMENT -->
+  <div class="page-break"></div>
+
+  <!-- 3. AI & MACHINE LEARNING SERVICES -->
+  <div class="section-break">
+    <h2><span class="num">03</span> AI & Machine Learning Services</h2>
+    <p>The platform embeds applied machine learning, computer vision, and spatial intelligence algorithms:</p>
+
+    <div class="card">
+      <div class="card-title">A. Computer Vision / OCR (Aadhaar KYC Verification)</div>
+      <p>Uses <code>Tesseract.js (v5.x WASM)</code> on client-side HTML5 canvas to inspect uploaded government Aadhaar cards. It scans for official tokens (<em>"Government of India"</em>, <em>"UIDAI"</em>, <em>"Unique Identification Authority"</em>, <em>"Satyameva Jayate"</em>) and extracts the 12-digit national UID number via regex parsing (<code>/\b([0-9]{4})\s+([0-9]{4})\s+([0-9]{4})\b/</code>) to automate worker KYC compliance.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">B. Geo-AI Spatial Dispatch Matching Algorithm</div>
+      <p>Implements the <strong>Haversine Geodesic Distance Formula</strong> ($R = 6371\text{ km}$) coupled with MongoDB <code>2dsphere</code> spherical indexing. Automatically scores and ranks candidate technicians based on a 4-factor objective function: <em>(1) Haversine proximity to doorstep, (2) Certified skill category, (3) Real-time online availability (<code>isOnline</code>), and (4) Cumulative trust review rating.</em></p>
+      <div class="math-box">
+        Haversine Distance (d) = 2 · R · atan2(√a, √(1-a))<br>
+        where a = sin²(Δlat/2) + cos(lat1) · cos(lat2) · sin²(Δlon/2)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">C. Natural Language Processing (NLP) Triage Engine</div>
+      <p>Rule-based Natural Language Processing engine in the 24/7 Municipal Helpdesk chatbot. Parses citizen problem text (e.g. leaking pipes, sparking switches, drainage blocks), classifies incident urgency, outputs emergency safety instructions, and dispatches a prioritized ticket (<code>NX-HD-XXXXX</code>) directly into the municipal alert console.</p>
+    </div>
+  </div>
+
+  <!-- 4. DATABASE & DATA MODELS -->
+  <div class="section-break">
+    <h2><span class="num">04</span> Database & Data Models</h2>
+    <p><strong>Database Engine:</strong> <code>MongoDB</code> (Document Store) managed through <code>Mongoose ODM (v9.10.2)</code> with connection lifecycle listeners and memory fallback.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Collection / Model</th>
+          <th>Key Fields & Indexing</th>
+          <th>Role in Workflow</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>User</strong> (<code>users</code>)</td>
+          <td><code>name</code>, <code>email</code> (unique), <code>password</code> (select: false), <code>role</code> (customer/worker/admin), <code>addresses[]</code> (lat, lng, street)</td>
+          <td>Citizen identity management and saved service locations.</td>
+        </tr>
+        <tr>
+          <td><strong>Worker</strong> (<code>workers</code>)</td>
+          <td><code>name</code>, <code>category</code>, <code>location</code> (<strong>GeoJSON Point, 2dsphere index</strong>), <code>rating</code>, <code>kycVerified</code>, <code>payoutUpi</code></td>
+          <td>Technician profiles, live coordinates, trade skills, and earnings.</td>
+        </tr>
+        <tr>
+          <td><strong>Booking</strong> (<code>bookings</code>)</td>
+          <td><code>bookingId</code> (<code>WX-XXXXX</code>), <code>location</code> (2dsphere index), <code>status</code>, <code>otp</code>, <code>paymentStatus</code>, <code>customerSignature</code></td>
+          <td>Core service ticket tracking from dispatch to escrow payout.</td>
+        </tr>
+        <tr>
+          <td><strong>Complaint</strong> (<code>complaints</code>)</td>
+          <td><code>complaintId</code> (<code>CMP-XXXXXX</code>), <code>originalBookingId</code>, <code>warrantyStatus</code> (5_DAY_FREE_WARRANTY), <code>cost: 0</code></td>
+          <td>Warranty management and free post-repair technician re-dispatch.</td>
+        </tr>
+        <tr>
+          <td><strong>Otp</strong> (<code>otps</code>)</td>
+          <td><code>phone</code>, <code>otpHash</code> (SHA-256), <code>attempts</code>, <code>expiresAt</code> (<strong>MongoDB TTL Index: 0s</strong>)</td>
+          <td>Temporary multi-factor auth store with auto-purging on expiry.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- 5. AUTHENTICATION & SECURITY -->
+  <div class="section-break">
+    <h2><span class="num">05</span> Authentication, Authorization & Security</h2>
+    <ul>
+      <li><strong>Password Hashing:</strong> One-way irreversible hashing using <code>bcryptjs</code> with 10 salt rounds executed in Mongoose pre-save middleware.</li>
+      <li><strong>Stateless Token Authorization:</strong> <code>JSON Web Tokens (JWT)</code> with HMAC-SHA256 signature and 30-day expiration, protected by <code>protect</code> and <code>authorize(roles)</code> RBAC middleware.</li>
+      <li><strong>Multi-Factor OTP Verification:</strong> Cryptographically generated using <code>crypto.randomInt()</code>, stored as SHA-256 hashes, with 30s cooldown and 5-attempt rate-limiting. Pluggable SMS carrier layer supports <code>Fast2SMS</code>, <code>MSG91</code>, and <code>Twilio</code>.</li>
+      <li><strong>Doorstep Anti-Scam Verification:</strong> Citizen generates an encrypted 4-digit OTP upon booking. The technician must physically obtain and enter this OTP at the doorstep before service release.</li>
+      <li><strong>Payment Tamper Protection:</strong> Cryptographic verification of Razorpay signatures via HMAC-SHA256 (<code>order_id|payment_id</code>) preventing client payment spoofing. Funds stay in <code>ESCROW_LOCKED</code> until citizen approval.</li>
+      <li><strong>Secure File Uploads:</strong> <code>Multer</code> middleware enforcing strict MIME-type whitelisting (<code>jpeg</code>, <code>png</code>, <code>webp</code>, <code>pdf</code>) and 10MB ceiling to prevent buffer overflow and malicious file uploads.</li>
+    </ul>
+  </div>
+
+  <!-- 6. END-TO-END WORKFLOW LOGIC -->
+  <div class="section-break">
+    <h2><span class="num">06</span> End-to-End Workflow Logic (16-Step Lifecycle)</h2>
+    <div class="workflow-grid">
+      <div class="step-box">
+        <span class="step-num">01.</span><span class="step-title">Register / Login</span><span class="step-role">Customer</span>
+        <p>Mobile OTP & JWT token creation, saved addresses.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">02.</span><span class="step-title">Choose Service</span><span class="step-role">Customer</span>
+        <p>Plumbing, electrical, AC, carpentry standard rate cards.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">03.</span><span class="step-title">Book Service</span><span class="step-role">Customer</span>
+        <p>Doorstep map pin, arrival window, ticket #WX-XXXXX.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">04.</span><span class="step-title">Process Request</span><span class="step-role">Platform</span>
+        <p>AI Haversine matching parses proximity & skill taxonomy.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">05.</span><span class="step-title">Review & Assign</span><span class="step-role">Admin</span>
+        <p>Supervisor validates SLA urgency and locks technician.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">06.</span><span class="step-title">Notification</span><span class="step-role">Platform</span>
+        <p>WebSocket push alert, audio chime & carrier SMS sent.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">07.</span><span class="step-title">Receive Job</span><span class="step-role">Worker</span>
+        <p>Handheld offer screen with 60-second acceptance timer.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">08.</span><span class="step-title">Accept / Reject</span><span class="step-role">Worker</span>
+        <p>Accept locks assignment; reject triggers auto-reroute to Step 05.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">09.</span><span class="step-title">Go to Location</span><span class="step-role">Worker</span>
+        <p>Scooter GPS telemetry streams live radar & ETA to customer.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">10.</span><span class="step-title">Accepted Work Status</span><span class="step-role">Worker</span>
+        <p>Milestones: Going to work -> Arrived -> Working -> Completed.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">11.</span><span class="step-title">Doorstep OTP & Proof</span><span class="step-role">Customer</span>
+        <p>Anti-scam OTP verified at doorstep; before/after photos taken.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">12.</span><span class="step-title">Confirm & Pay</span><span class="step-role">Customer</span>
+        <p>Work approved via digital signature; payment authorized.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">13.</span><span class="step-title">Payment Settlement</span><span class="step-role">Platform</span>
+        <p>Razorpay escrow released to worker payout UPI wallet.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">14.</span><span class="step-title">Rate & Review</span><span class="step-role">Customer</span>
+        <p>1-5 star rating & feedback loop updates AI dispatch score.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">15.</span><span class="step-title">Update Records</span><span class="step-role">Platform</span>
+        <p>MongoDB persists immutable work order audit log.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">16.</span><span class="step-title">Reports & Analytics</span><span class="step-role">Admin</span>
+        <p>Municipal BI demand heatmaps and PDF export.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- 7. REAL-TIME UPDATE MECHANISM -->
+  <div class="section-break">
+    <h2><span class="num">07</span> Real-Time Communication & Update Mechanism</h2>
+    <p>Powered by <strong>Socket.io (v4.8.4)</strong> utilizing native WebSockets with automatic fallback to HTTP polling.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Socket Event</th>
+          <th>Emitter & Target</th>
+          <th>Payload Data</th>
+          <th>System Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>join</code></td>
+          <td>Client &rarr; Server</td>
+          <td><code>{ room: "booking:WX-84920" }</code></td>
+          <td>Joins client to isolated channel for private tracking.</td>
+        </tr>
+        <tr>
+          <td><code>worker:update_location</code></td>
+          <td>Worker &rarr; Server</td>
+          <td><code>{ workerId, lat, lng, speed, heading }</code></td>
+          <td>Ingests GPS telemetry and updates MongoDB worker coordinates.</td>
+        </tr>
+        <tr>
+          <td><code>customer:technician_moved</code></td>
+          <td>Server &rarr; Customer</td>
+          <td><code>{ lat, lng, speed, heading, timestamp }</code></td>
+          <td>Animates moving technician vehicle marker on customer map in real time.</td>
+        </tr>
+        <tr>
+          <td><code>admin:dispatch_job</code></td>
+          <td>Admin &rarr; Server</td>
+          <td><code>{ bookingId, serviceName, workerId }</code></td>
+          <td>Broadcasts assignment and activates 60s worker countdown timer.</td>
+        </tr>
+        <tr>
+          <td><code>worker:decision</code></td>
+          <td>Worker &rarr; Server</td>
+          <td><code>{ bookingId, decision: "ACCEPTED"|"REJECTED" }</code></td>
+          <td>Locks job status in DB or auto-reroutes job to backup workers.</td>
+        </tr>
+        <tr>
+          <td><code>job:status_update</code></td>
+          <td>Worker &rarr; Server</td>
+          <td><code>{ bookingId, status: "IN_TRANSIT"|"ARRIVED" }</code></td>
+          <td>Broadcasts live milestone status to citizen and admin consoles.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 8. TECH STACK SPECIFICATION TABLE -->
+  <div class="section-break">
+    <h2><span class="num">08</span> Technology Stack Specification Summary Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+          <th>Version</th>
+          <th>Role in GECON WeFix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontend Architecture</strong></td>
+          <td>HTML5, Vanilla JS (ES6+), CSS3</td>
+          <td>Modern</td>
+          <td>Single-Page Application (SPA) client interface</td>
+        </tr>
+        <tr>
+          <td><strong>Styling & Icons</strong></td>
+          <td>Tailwind CSS / FontAwesome</td>
+          <td>v3 / 6.4.0</td>
+          <td>Responsive utility design, UI components, vector icons</td>
+        </tr>
+        <tr>
+          <td><strong>Geospatial Engine</strong></td>
+          <td>Google Maps API + Leaflet.js</td>
+          <td>v3 / 1.9.4</td>
+          <td>Hybrid satellite tracking with zero-downtime fallback</td>
+        </tr>
+        <tr>
+          <td><strong>Computer Vision / OCR</strong></td>
+          <td>Tesseract.js (WASM)</td>
+          <td>5.x</td>
+          <td>Automated Aadhaar government identity card KYC parsing</td>
+        </tr>
+        <tr>
+          <td><strong>Spatial Dispatch AI</strong></td>
+          <td>Haversine Formula + 2dsphere</td>
+          <td>Algorithm</td>
+          <td>Proximity calculation and multi-criteria technician ranking</td>
+        </tr>
+        <tr>
+          <td><strong>Server Runtime</strong></td>
+          <td>Node.js</td>
+          <td>20+</td>
+          <td>Asynchronous event-driven backend execution</td>
+        </tr>
+        <tr>
+          <td><strong>Application Framework</strong></td>
+          <td>Express.js</td>
+          <td>5.2.1</td>
+          <td>RESTful API routing and middleware pipeline</td>
+        </tr>
+        <tr>
+          <td><strong>Database Engine</strong></td>
+          <td>MongoDB</td>
+          <td>v7/v8</td>
+          <td>Document database for users, workers, bookings, OTPs</td>
+        </tr>
+        <tr>
+          <td><strong>Database ODM</strong></td>
+          <td>Mongoose</td>
+          <td>9.10.2</td>
+          <td>Schema definitions, 2dsphere indexing, and TTL cleanup</td>
+        </tr>
+        <tr>
+          <td><strong>Authentication</strong></td>
+          <td>JWT (jsonwebtoken) + bcryptjs</td>
+          <td>9.0.3 / 3.0.3</td>
+          <td>Stateless 30-day session tokens & salted password hashing</td>
+        </tr>
+        <tr>
+          <td><strong>Payment Processing</strong></td>
+          <td>Razorpay SDK & Webhook</td>
+          <td>2.9.8</td>
+          <td>HMAC-SHA256 signature verification & escrow locking</td>
+        </tr>
+        <tr>
+          <td><strong>SMS Carrier Layer</strong></td>
+          <td>Fast2SMS / MSG91 / Twilio</td>
+          <td>Pluggable</td>
+          <td>Multi-channel mobile OTP transmission with rate limiting</td>
+        </tr>
+        <tr>
+          <td><strong>Media Storage</strong></td>
+          <td>Multer</td>
+          <td>2.4.0</td>
+          <td>MIME-whitelisted photo proof uploads (10MB limit)</td>
+        </tr>
+        <tr>
+          <td><strong>Real-Time Sockets</strong></td>
+          <td>Socket.io (Server & Client)</td>
+          <td>4.8.4</td>
+          <td>Low-latency bi-directional GPS telemetry & push alerts</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <span>GECON – WeFix Project Technical Report</span>
+    <span>Generated from Production Codebase</span>
+    <span>Municipal City Service Aggregation System</span>
+  </div>
+
+</body>
+</html>

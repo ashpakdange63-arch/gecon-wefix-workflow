@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "name": "gecon-wefix-workflow",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/server.js"
+    }
+  ]
+}
