@@ -80,10 +80,16 @@ app.use(cors({ origin: '*' }));
 app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
-// Static directory for uploaded photos
-const uploadsPath = path.join(__dirname, 'uploads');
-if (!fs.existsSync(uploadsPath)) {
-  fs.mkdirSync(uploadsPath, { recursive: true });
+// Static directory for uploaded photos (use /tmp on read-only serverless environments like Vercel)
+const uploadsPath = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, 'uploads');
+try {
+  if (!fs.existsSync(uploadsPath)) {
+    fs.mkdirSync(uploadsPath, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Uploads static dir notice:', err.message);
 }
 app.use('/uploads', express.static(uploadsPath));
 
@@ -94,6 +100,16 @@ app.get('/env-config.js', (req, res) => {
   const configJS = `window.GECON_ENV = { GOOGLE_MAPS_API_KEY: "${apiKey}", RAZORPAY_KEY_ID: "${razorpayKeyId}" };`;
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
   res.send(configJS);
+});
+
+// Ensure MongoDB connection is active in serverless environments (e.g., Vercel)
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+  } catch (err) {
+    console.warn('DB connect middleware notice:', err.message);
+  }
+  next();
 });
 
 // Database Health Check Endpoint
@@ -170,25 +186,27 @@ async function startServer() {
       });
     }
 
-    console.log('\n 🌐 Establishing Public Global HTTPS Tunnel for Mobile Networks (4G / 5G)...');
+    if (!process.env.VERCEL && process.env.NODE_ENV !== 'production') {
+      console.log('\n 🌐 Establishing Public Global HTTPS Tunnel for Mobile Networks (4G / 5G)...');
 
-    try {
-      const tunnelProc = spawn('npx', ['cloudflared', 'tunnel', '--url', `http://127.0.0.1:${currentPort}`], {
-        shell: true
-      });
+      try {
+        const tunnelProc = spawn('npx', ['cloudflared', 'tunnel', '--url', `http://127.0.0.1:${currentPort}`], {
+          shell: true
+        });
 
-      const handleTunnelData = (data) => {
-        const str = data.toString();
-        const match = str.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/i);
-        if (match) {
-          console.log(`\n 🌍 DIRECT ONLINE URL (Opens directly with NO passwords / prompts):\n    👉 ${match[0]}\n`);
-        }
-      };
+        const handleTunnelData = (data) => {
+          const str = data.toString();
+          const match = str.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/i);
+          if (match) {
+            console.log(`\n 🌍 DIRECT ONLINE URL (Opens directly with NO passwords / prompts):\n    👉 ${match[0]}\n`);
+          }
+        };
 
-      tunnelProc.stdout.on('data', handleTunnelData);
-      tunnelProc.stderr.on('data', handleTunnelData);
-    } catch (err) {
-      console.log(" Note: Public Cloudflare Tunnel available via npm run tunnel");
+        tunnelProc.stdout.on('data', handleTunnelData);
+        tunnelProc.stderr.on('data', handleTunnelData);
+      } catch (err) {
+        console.log(" Note: Public Cloudflare Tunnel available via npm run tunnel");
+      }
     }
 
     console.log('\n==================================================\n');

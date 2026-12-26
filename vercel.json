@@ -1,16 +1,12 @@
 {
   "version": 2,
-  "name": "gecon-wefix-workflow",
-  "builds": [
-    {
-      "src": "package.json",
-      "use": "@vercel/node"
-    }
-  ],
   "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/server.js"
-    }
+    { "src": "/api/(.*)", "dest": "/api/index.js" },
+    { "src": "/env-config.js", "dest": "/api/index.js" },
+    { "src": "/uploads/(.*)", "dest": "/api/index.js" },
+    { "src": "/(server\\.js|package\\.json|package-lock\\.json|jest\\.config\\.js|Procfile|vercel\\.json|netlify\\.toml|start\\.bat|\\.env.*)", "status": 404 },
+    { "src": "/(src|tests)/.*", "status": 404 },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
